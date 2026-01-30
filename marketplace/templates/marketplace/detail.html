@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ product.title }}</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #ffffff;
+        color: #000000;
+        line-height: 1.6;
+      }
+
+      .navbar {
+        background-color: #ffffff;
+        border-bottom: 1px solid #000000;
+        padding: 20px 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+      }
+
+      .navbar h1 {
+        font-size: 1.5rem;
+        color: #000000;
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: #000000;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: opacity 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        opacity: 0.6;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .product-detail {
+        background-color: #ffffff;
+        padding: 40px 0;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: start;
+      }
+
+      .product-image {
+        width: 100%;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: auto;
+        background-color: #f5f5f5;
+        border: 1px solid #000000;
+      }
+
+      .placeholder-img {
+        width: 100%;
+        height: 400px;
+        background-color: #f5f5f5;
+        border: 1px solid #000000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666666;
+        font-size: 1rem;
+      }
+
+      .product-info h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: #000000;
+        font-weight: 700;
+      }
+
+      .product-category {
+        display: inline-block;
+        background-color: #f5f5f5;
+        color: #000000;
+        padding: 5px 12px;
+        border: 1px solid #000000;
+        font-size: 0.85rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .price {
+        font-size: 2.5rem;
+        color: #000000;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      .description {
+        color: #000000;
+        line-height: 1.8;
+        margin-bottom: 25px;
+        font-size: 1rem;
+      }
+
+      .description h3 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .meta-info {
+        background-color: #f5f5f5;
+        padding: 25px;
+        border: 1px solid #000000;
+        margin-bottom: 25px;
+      }
+
+      .meta-info p {
+        margin: 10px 0;
+        color: #000000;
+        font-size: 0.95rem;
+      }
+
+      .meta-label {
+        font-weight: 700;
+        color: #000000;
+      }
+
+      .stock-status {
+        padding: 12px 15px;
+        border: 1px solid #000000;
+        margin-bottom: 25px;
+        font-weight: 600;
+        background-color: #ffffff;
+      }
+
+      .button {
+        display: inline-block;
+        background-color: #000000;
+        color: #ffffff;
+        padding: 15px 30px;
+        border: 1px solid #000000;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-right: 12px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .button:hover {
+        background-color: #ffffff;
+        color: #000000;
+      }
+
+      .button.secondary {
+        background-color: #ffffff;
+        color: #000000;
+        border: 1px solid #000000;
+      }
+
+      .button.secondary:hover {
+        background-color: #000000;
+        color: #ffffff;
+      }
+
+      .related-products {
+        margin-top: 60px;
+        padding-top: 40px;
+        border-top: 1px solid #000000;
+      }
+
+      .related-products h2 {
+        margin-bottom: 30px;
+        color: #000000;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+      }
+
+      .related-card {
+        background-color: #ffffff;
+        border: 1px solid #000000;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .related-card:hover {
+        border: 2px solid #000000;
+      }
+
+      .related-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        background-color: #f5f5f5;
+      }
+
+      .related-card-content {
+        padding: 15px;
+      }
+
+      .related-card-content h3 {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .related-card-content a {
+        color: #000000;
+        text-decoration: none;
+        transition: opacity 0.3s ease;
+      }
+
+      .related-card-content a:hover {
+        opacity: 0.6;
+      }
+
+      .related-price {
+        color: #000000;
+        font-weight: 700;
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+      }
+
+      .related-link {
+        display: inline-block;
+        background-color: #000000;
+        color: #ffffff;
+        padding: 8px 15px;
+        border: 1px solid #000000;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .related-link:hover {
+        background-color: #ffffff;
+        color: #000000;
+      }
+
+      @media (max-width: 768px) {
+        .product-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .product-info h1 {
+          font-size: 1.5rem;
+        }
+
+        .price {
+          font-size: 1.8rem;
+        }
+
+        .related-grid {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+
+        .navbar-container {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: center;
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="navbar-container">
+        <h1>Marketplace</h1>
+        <div class="nav-links">
+          <a href="{% url 'index' %}">Store</a>
+          <a href="{% url 'dashboard' %}">Dashboard</a>
+          <a href="/admin/">Admin</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="product-detail">
+        <div class="product-grid">
+          <div class="product-image">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.title }}" />
+            {% else %}
+            <div class="placeholder-img">
+              <span>No image available</span>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="product-info">
+            {% if product.category %}
+            <div class="product-category">{{ product.category.name }}</div>
+            {% endif %}
+
+            <h1>{{ product.title }}</h1>
+            <div class="price">${{ product.price }}</div>
+
+            {% if product.stock > 10 %}
+            <div class="stock-status">
+              In Stock - {{ product.stock }} available
+            </div>
+            {% elif product.stock > 0 %}
+            <div class="stock-status">
+              Low Stock - Only {{ product.stock }} left
+            </div>
+            {% else %}
+            <div class="stock-status">Out of Stock</div>
+            {% endif %}
+
+            <div class="description">
+              <h3>Description</h3>
+              <p>{{ product.description }}</p>
+            </div>
+
+            <div class="meta-info">
+              <p>
+                <span class="meta-label">Product ID:</span> #{{ product.pk }}
+              </p>
+              <p>
+                <span class="meta-label">Added:</span> {{
+                product.created_at|date:"M d, Y - H:i" }}
+              </p>
+              <p>
+                <span class="meta-label">Updated:</span> {{
+                product.updated_at|date:"M d, Y - H:i" }}
+              </p>
+            </div>
+
+            <button class="button" onclick="alert('Added to cart')">
+              Add to Cart
+            </button>
+            <button
+              class="button secondary"
+              onclick="alert('Added to favorites')"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+
+        {% if related_products %}
+        <div class="related-products">
+          <h2>Related Products</h2>
+          <div class="related-grid">
+            {% for related in related_products %}
+            <div class="related-card">
+              {% if related.image %}
+              <img src="{{ related.image.url }}" alt="{{ related.title }}" />
+              {% else %}
+              <img
+                src="https://via.placeholder.com/200?text=No+Image"
+                alt="No image"
+              />
+              {% endif %}
+              <div class="related-card-content">
+                <h3>
+                  <a href="{% url 'detail' related.pk %}"
+                    >{{ related.title }}</a
+                  >
+                </h3>
+                <div class="related-price">${{ related.price }}</div>
+                <a href="{% url 'detail' related.pk %}" class="related-link"
+                  >View</a
+                >
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

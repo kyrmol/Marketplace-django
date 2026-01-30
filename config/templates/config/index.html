@@ -1,0 +1,12 @@
+<h1>Marketplace 🛒</h1>
+<div class="grid">
+  {% for product in products %}
+  <div class="card">
+    {% if product.image %}
+    <img src="{{ product.image.url }}" width="200" />
+    {% endif %}
+    <h3><a href="{% url 'detail' product.pk %}">{{ product.title }}</a></h3>
+    <p>${{ product.price }}</p>
+  </div>
+  {% endfor %}
+</div>
