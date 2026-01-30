@@ -1,4 +1,6 @@
 <img width="1175" height="824" alt="image" src="https://github.com/user-attachments/assets/9b0d9ba6-0005-446d-a384-133917675a4c" />
+<img width="1175" height="824" alt="image" src="https://github.com/user-attachments/assets/95d4962f-fed7-4e44-89aa-1205f1e2cf25" />
+
 # Django Marketplace Setup Guide
 
 ## Installation & Setup
